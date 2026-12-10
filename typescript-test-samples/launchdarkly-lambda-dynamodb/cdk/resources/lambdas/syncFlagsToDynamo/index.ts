@@ -12,7 +12,6 @@
 import {
   Handler,
   Context,
-  APIGatewayProxyCallback,
   APIGatewayEvent,
   APIGatewayProxyResult,
 } from "aws-lambda";
@@ -24,34 +23,35 @@ import { DynamoDBFeatureStore } from "launchdarkly-node-server-sdk-dynamodb";
 
 export const handler: Handler = async (
   event: APIGatewayEvent,
-  context: Context,
-  callback: APIGatewayProxyCallback
+  context: Context
 ) => {
-  setTimeout(() => {
-    // initialize the DyanmoDB table where we'll store the flag values
-    const store = DynamoDBFeatureStore(process.env.DYNAMODB_TABLE as string, {
-      cacheTTL: 30,
-    });
+  return await new Promise<APIGatewayProxyResult>((resolve) => {
+    setTimeout(() => {
+      // initialize the DyanmoDB table where we'll store the flag values
+      const store = DynamoDBFeatureStore(process.env.DYNAMODB_TABLE as string, {
+        cacheTTL: 30,
+      });
 
-    const options: LaunchDarkly.LDOptions = {
-      featureStore: store,
-    };
-    const client: LaunchDarkly.LDClient = LaunchDarkly.init(
-      process.env.LAUNCHDARKLY_SDK_KEY as string,
-      options
-    );
-
-    // the connected DynamoDB key store will automatically updated with flag values once initialized
-    client.once("ready", () => {
-      client.close();
-      const response: APIGatewayProxyResult = {
-        statusCode: 200,
-        body: JSON.stringify({
-          message: "Store updated",
-          input: event,
-        }),
+      const options: LaunchDarkly.LDOptions = {
+        featureStore: store,
       };
-      callback(null, response);
-    });
-  }, 2000); // initialize after some delay to ensure that LD caches have been purged
+      const client: LaunchDarkly.LDClient = LaunchDarkly.init(
+        process.env.LAUNCHDARKLY_SDK_KEY as string,
+        options
+      );
+
+      // the connected DynamoDB key store will automatically updated with flag values once initialized
+      client.once("ready", () => {
+        client.close();
+        const response: APIGatewayProxyResult = {
+          statusCode: 200,
+          body: JSON.stringify({
+            message: "Store updated",
+            input: event,
+          }),
+        };
+        resolve(response);
+      });
+    }, 2000); // initialize after some delay to ensure that LD caches have been purged
+  });
 };

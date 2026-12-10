@@ -20,7 +20,7 @@ export class ApigwLambdaSqsSnsDatadogStack extends cdk.Stack {
     });
 
     const publisherHandler = new NodejsFunction(this, "PublisherHandler", {
-      runtime: Runtime.NODEJS_18_X, 
+      runtime: Runtime.NODEJS_24_X, 
       entry: path.join(__dirname, '../resources/publisher.ts'),
       handler: "main",
       memorySize: 1024,
@@ -30,7 +30,7 @@ export class ApigwLambdaSqsSnsDatadogStack extends cdk.Stack {
     });
 
     const workerHandler = new NodejsFunction(this, "WorkerHandler", {
-      runtime: Runtime.NODEJS_18_X, 
+      runtime: Runtime.NODEJS_24_X, 
       entry: path.join(__dirname, '../resources/worker.ts'),
       memorySize: 1024,
       handler: "main",

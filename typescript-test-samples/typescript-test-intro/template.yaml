@@ -19,7 +19,7 @@ Resources:
     Properties:
       CodeUri: list-buckets/
       Handler: app.listBucketsLambdaHandler
-      Runtime: nodejs16.x
+      Runtime: nodejs24.x
       Architectures:
         - x86_64
       Events:

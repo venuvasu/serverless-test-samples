@@ -11,7 +11,7 @@ export class AppSyncCognitoLambdaStack extends Stack {
         super(scope, id, props);
 
         const randomMessageFunction = new NodejsFunction(this, 'RandomMessageHandler', {
-            runtime: Runtime.NODEJS_18_X,
+            runtime: Runtime.NODEJS_24_X,
             entry: join(__dirname, '../functions/get-random-message/handler.ts'),
             handler: 'main',
             memorySize: 1024,

@@ -7,7 +7,7 @@ import { Runtime } from 'aws-cdk-lib/aws-lambda';
 import * as apigateway from 'aws-cdk-lib/aws-apigateway';
 import * as snsSubscriptions from 'aws-cdk-lib/aws-sns-subscriptions';
 import * as lambdaEventSources from 'aws-cdk-lib/aws-lambda-event-sources';
-import { Datadog } from "datadog-cdk-constructs-v2";
+import { DatadogLambda } from "datadog-cdk-constructs-v2";
 import path = require('path');
 
 export class ApigwLambdaSqsSnsDatadogStack extends cdk.Stack {
@@ -20,7 +20,7 @@ export class ApigwLambdaSqsSnsDatadogStack extends cdk.Stack {
     });
 
     const publisherHandler = new NodejsFunction(this, "PublisherHandler", {
-      runtime: Runtime.NODEJS_18_X, 
+      runtime: Runtime.NODEJS_24_X, 
       entry: path.join(__dirname, '../resources/publisher.ts'),
       handler: "main",
       memorySize: 1024,
@@ -30,7 +30,7 @@ export class ApigwLambdaSqsSnsDatadogStack extends cdk.Stack {
     });
 
     const workerHandler = new NodejsFunction(this, "WorkerHandler", {
-      runtime: Runtime.NODEJS_18_X, 
+      runtime: Runtime.NODEJS_24_X, 
       entry: path.join(__dirname, '../resources/worker.ts'),
       memorySize: 1024,
       handler: "main",
@@ -53,8 +53,8 @@ export class ApigwLambdaSqsSnsDatadogStack extends cdk.Stack {
 
     workerHandler.addEventSource(new lambdaEventSources.SqsEventSource(queue)) ;
 
-    const datadog = new Datadog(this, "Datadog", {
-      nodeLayerVersion: 90,
+    const datadog = new DatadogLambda(this, "Datadog", {
+      nodeLayerVersion: 144,
       extensionLayerVersion: 42,
       apiKey: process.env.DD_API_KEY,
       env: 'dev',

@@ -20,7 +20,7 @@ Globals: # https://docs.aws.amazon.com/serverless-application-model/latest/devel
   Function:
     Timeout: 15
     MemorySize: 256
-    Runtime: nodejs18.x
+    Runtime: nodejs24.x
     Architectures:
         - x86_64
     Tracing: Active # https://docs.aws.amazon.com/lambda/latest/dg/lambda-x-ray.html

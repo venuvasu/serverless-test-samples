@@ -25,7 +25,7 @@ jobs:
       matrix:
         # Use all supported nodejs runtimes for lambda
         # https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html
-        node-version: [14.x,16.x,18.x]
+        node-version: [24.x]
 
     name: TypeScript ${{ matrix.node-version }} Run Unit Tests
 

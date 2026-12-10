@@ -23,12 +23,13 @@ class CdkStack extends Stack {
       compatibleRuntimes: [
         lambda.Runtime.NODEJS_16_X,
         lambda.Runtime.NODEJS_18_X,
+        lambda.Runtime.NODEJS_24_X,
       ],
       removalPolicy: RemovalPolicy.DESTROY,
     });
 
     const flagsStarter = new lambda.Function(this, "getFlagsStarter", {
-      runtime: lambda.Runtime.NODEJS_16_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       code: lambda.Code.fromAsset("resources/lambdas/getFlagsStarter"),
       handler: "index.js",
       layers: [layer],
@@ -49,7 +50,7 @@ class CdkStack extends Stack {
     });
 
     const flagsDynamo = new lambda.Function(this, "getFlagsWithDynamo", {
-      runtime: lambda.Runtime.NODEJS_16_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       code: lambda.Code.fromAsset("resources/lambdas/getFlagsWithDynamo"),
       handler: "index.js",
       layers: [layer],
@@ -60,7 +61,7 @@ class CdkStack extends Stack {
     });
 
     const flagsToDynamo = new lambda.Function(this, "syncFlagsToDynamo", {
-      runtime: lambda.Runtime.NODEJS_16_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       code: lambda.Code.fromAsset("resources/lambdas/syncFlagsToDynamo"),
       handler: "index.handler",
       layers: [layer],

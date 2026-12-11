@@ -54,9 +54,6 @@ def lambda_handler(event: APIGatewayProxyEvent, context: LambdaContext) -> Dict[
     Lambda Entry Point
     """
     # [5] Use the Global variables to optimize AWS resource connections
-    global _LAMBDA_DYNAMODB_RESOURCE
-    global _LAMBDA_S3_RESOURCE
-
     dynamodb_resource_class = LambdaDynamoDBClass(_LAMBDA_DYNAMODB_RESOURCE)
     s3_resource_class = LambdaS3Class(_LAMBDA_S3_RESOURCE)
 
@@ -98,7 +95,10 @@ def create_letter_in_s3( dynamo_db: LambdaDynamoDBClass,
     except Exception as other_error:               
         body = "ERROR: " + str(other_error)
         status_code = 500
-    finally:
-        return {"statusCode": status_code, "body" : body }
+    except BaseException:
+        # Always return a response, as the former 'return' in 'finally' did (PEP 765)
+        pass
+
+    return {"statusCode": status_code, "body" : body }
 
 # End of lambda handler code

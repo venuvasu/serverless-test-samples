@@ -93,6 +93,8 @@ Run the [python-minimal-plugin](./plugins/2-postvalidate-plugins/python-minimal-
 
 Replace the `AWS_REGION` parameter with the region you deployed to.
 
+The tests require Python 3.14. The `aws-iatk` package (0.1.0) does not publish a Python 3.14 wheel, so `pip install -r tests/requirements.txt` builds it from source and needs the [Go toolchain](https://go.dev/dl/) on your `PATH`.
+
 ```bash
 cd ./plugins/2-postvalidate-plugins/python-minimal-plugin/tests/integration
 PLUGIN_TESTER_STACK_NAME=video-plugin-tester AWS_REGION=us-west-2 python3 -m unittest ./test_by_polling.py

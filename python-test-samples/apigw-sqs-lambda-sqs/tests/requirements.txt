@@ -1,5 +1,5 @@
 pytest
 boto3
-moto
+moto>=5.0.0
 uuid
 requests

@@ -3,7 +3,7 @@
 
 from __future__ import annotations
 
-from pydantic import BaseModel, Field, validator
+from pydantic import BaseModel, Field, field_validator
 
 
 class Customer(BaseModel):
@@ -17,7 +17,8 @@ class Customer(BaseModel):
         ..., examples=['2 Park St, Sydney, NSW 2000, Australia'], title='Address'
     )
 
-    @validator('address')
+    @field_validator('address')
+    @classmethod
     def address_has_four_fields(cls, address_value):
         """Fucntion to validate address field"""
         if len(address_value.split(',')) != 4:

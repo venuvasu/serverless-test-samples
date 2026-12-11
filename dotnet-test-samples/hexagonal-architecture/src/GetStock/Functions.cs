@@ -59,8 +59,7 @@ public class Functions
     [Logging(LogEvent = true)]
     public APIGatewayProxyResponse GetStockById(APIGatewayProxyRequest request, ILambdaContext context)
     {
-        var getValueResult = request.PathParameters.TryGetValue("StockId", out var stockId);
-        if (!getValueResult || stockId == null)
+        if (request.PathParameters?.TryGetValue("StockId", out var stockId) != true || stockId == null)
         {
             return new APIGatewayProxyResponse
             {

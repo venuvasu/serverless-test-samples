@@ -12,7 +12,7 @@
   "pattern_detail_tabs": [
     {
       "title": "Application Code",
-      "filepath": "/src/SQSEventHandler/Functions/ProcessEmployeeFunction.cs"
+      "filepath": "/src/SqsEventHandler/Functions/ProcessEmployeeFunction.cs"
     },
     {
       "title": "Unit Tests",

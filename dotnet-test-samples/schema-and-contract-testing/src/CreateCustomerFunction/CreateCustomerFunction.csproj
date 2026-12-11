@@ -1,18 +1,19 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Amazon.Lambda.Annotations" Version="1.5.0" />
-    <PackageReference Include="Amazon.Lambda.APIGatewayEvents" Version="2.7.0" />
-    <PackageReference Include="Amazon.Lambda.Core" Version="2.2.0" />
-    <PackageReference Include="Amazon.Lambda.Serialization.SystemTextJson" Version="2.4.3" />
-    <PackageReference Include="AWS.Lambda.Powertools.Logging" Version="1.5.1" />
-    <PackageReference Include="AWSSDK.EventBridge" Version="3.7.401" />
+    <PackageReference Include="Amazon.Lambda.Annotations" Version="2.4.3" />
+    <PackageReference Include="Amazon.Lambda.APIGatewayEvents" Version="3.0.1" />
+    <PackageReference Include="Amazon.Lambda.Core" Version="3.4.0" />
+    <PackageReference Include="Amazon.Lambda.Serialization.SystemTextJson" Version="3.0.1" />
+    <PackageReference Include="AWS.Lambda.Powertools.Logging" Version="3.3.0" />
+    <!-- TODO: MIGRATION — AWSSDK.EventBridge v4 available; manual review required (Constraint #7) -->
+    <PackageReference Include="AWSSDK.EventBridge" Version="3.7.502.62" />
   </ItemGroup>
 
   <ItemGroup>

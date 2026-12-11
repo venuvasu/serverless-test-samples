@@ -64,7 +64,7 @@ public class Function
         }
 
         // DELETE is idempotent; no 'id' or an nonexistent product simply do nothing
-        if (!apigProxyEvent.PathParameters.TryGetValue("id", out var id))
+        if (apigProxyEvent.PathParameters?.TryGetValue("id", out var id) != true)
         {
             return new() { StatusCode = (int)HttpStatusCode.NoContent };
         }

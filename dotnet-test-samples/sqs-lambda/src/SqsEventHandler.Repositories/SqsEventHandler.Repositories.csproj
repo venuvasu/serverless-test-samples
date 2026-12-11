@@ -1,15 +1,16 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>net8.0</TargetFramework>
+        <TargetFramework>net10.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="AWSSDK.DynamoDBv2" Version="3.7.400.2" />
-        <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="8.0.0" />
-        <PackageReference Include="Microsoft.Extensions.Options" Version="8.0.2" />
+        <!-- TODO: MIGRATION — AWSSDK.DynamoDBv2 v4 available; manual review required (Constraint #7) -->
+        <PackageReference Include="AWSSDK.DynamoDBv2" Version="3.7.513.4" />
+        <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.16" />
+        <PackageReference Include="Microsoft.Extensions.Options" Version="10.0.16" />
     </ItemGroup>
 
 </Project>

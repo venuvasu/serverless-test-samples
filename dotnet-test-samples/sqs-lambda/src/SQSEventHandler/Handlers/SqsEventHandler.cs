@@ -70,14 +70,15 @@ public abstract class SqsEventHandler<TMessage> where TMessage : class, new()
     [Tracing(SegmentName = "ProcessEvent")]
     private async Task ProcessEvent(SQSEvent sqsEvent, ILambdaContext lambdaContext)
     {
-        var sqsMessages = sqsEvent.Records;
+        var sqsMessages = sqsEvent.Records ?? new List<SQSEvent.SQSMessage>();
         var batchItemFailures = new List<SQSBatchResponse.BatchItemFailure>();
 
         foreach (var sqsMessage in sqsMessages)
         {
             try
             {
-                var message = JsonSerializer.Deserialize<TMessage>(sqsMessage.Body);
+                var message = JsonSerializer.Deserialize<TMessage>(sqsMessage.Body ?? throw new InvalidOperationException("SQS message body is null"))
+                    ?? throw new InvalidOperationException("SQS message body deserialized to null");
 
                 // This abstract method is implemented by the concrete classes i.e. ProcessEmployeeFunction.
                 await ProcessSqsMessage(message, lambdaContext);

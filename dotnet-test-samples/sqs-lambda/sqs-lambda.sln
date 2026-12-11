@@ -1,6 +1,6 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SqsEventHandler", "src\SqsEventHandler\SqsEventHandler.csproj", "{0DA48489-31EC-4E4D-8365-C7B6140F18D8}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SqsEventHandler", "src\SQSEventHandler\SQSEventHandler.csproj", "{0DA48489-31EC-4E4D-8365-C7B6140F18D8}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SqsEventHandler.UnitTests", "tests\SqsEventHandler.UnitTests\SqsEventHandler.UnitTests.csproj", "{70EB2F02-CE96-4A99-B7D0-4DA06ACC4061}"
 EndProject

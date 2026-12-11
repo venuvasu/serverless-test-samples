@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
 
@@ -11,18 +11,20 @@
 
   <ItemGroup>
     <PackageReference Include="Autofac.Extras.FakeItEasy" Version="7.0.0" />
-    <PackageReference Include="AWSSDK.EventBridge" Version="3.7.401" />
-    <PackageReference Include="AWSSDK.Schemas" Version="3.7.400.2" />
+    <!-- TODO: MIGRATION — AWSSDK.EventBridge v4 available; manual review required (Constraint #7) -->
+    <PackageReference Include="AWSSDK.EventBridge" Version="3.7.502.62" />
+    <!-- TODO: MIGRATION — AWSSDK.Schemas v4 available; manual review required (Constraint #7) -->
+    <PackageReference Include="AWSSDK.Schemas" Version="3.7.502.56" />
     <PackageReference Include="FakeItEasy" Version="8.3.0" />
     <PackageReference Include="FluentAssertions" Version="6.12.0" />
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.10.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageReference Include="Newtonsoft.Json.Schema" Version="4.0.1" />
-    <PackageReference Include="xunit" Version="2.9.0" />
-    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2">
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
-    <PackageReference Include="coverlet.collector" Version="6.0.2">
+    <PackageReference Include="coverlet.collector" Version="6.0.4">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>

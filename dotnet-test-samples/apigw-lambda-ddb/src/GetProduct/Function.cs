@@ -72,7 +72,7 @@ public class Function
             };
         }
 
-        if (!apigProxyEvent.PathParameters.TryGetValue("id", out var id))
+        if (apigProxyEvent.PathParameters?.TryGetValue("id", out var id) != true)
         {
             return new()
             {

@@ -22,7 +22,7 @@ public sealed class TestStartup : IDisposable
 
     public TestStartup()
     {
-        this.container = new DynamoDbBuilder()
+        this.container = new DynamoDbBuilder("amazon/dynamodb-local:1.21.0")
             // 8000 on the container is bound to a random local port to allow for the same test to run anywhere without fear of port conflicts
             .WithPortBinding(
                 8000,
